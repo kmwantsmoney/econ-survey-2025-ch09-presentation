@@ -12,7 +12,8 @@
 | [India_Infrastructure_2047_Presentation.pptx](India_Infrastructure_2047_Presentation.pptx) | Animated 30-slide PowerPoint deck (one visual beat per slide, native transitions & entrance animations, plus full Presenter Notes) |
 | [Presentation_Script_6_Members.pdf](Presentation_Script_6_Members.pdf) | Print-ready 7-page A4 cue sheet (Page 1: 20-min timeline + Q&A defense sheet; Pages 2–7: one standalone sheet per speaker) |
 | [Presentation_Script_6_Members.md](Presentation_Script_6_Members.md) | Editable 6-speaker presentation script (`2,944` words) synced to `[Cue @ MM:SS]` slide transitions & `***[Our Analysis]***` critiques |
-| [build_pptx.py](build_pptx.py) | Reproducible script (`python-pptx` + Microsoft PowerPoint COM) to rebuild the animated `.pptx` directly from `Presentation_Script_6_Members.md` |
+| [build_pptx.py](build_pptx.py) | Reproducible script (`python-pptx` + Microsoft PowerPoint COM) to rebuild the animated `.pptx` directly from `Presentation_Script_6_Members.md` and `assets/` |
+| [generate_visual_assets.py](generate_visual_assets.py) & [assets/](assets/) | 300-DPI transparent analytical charts (`matplotlib`) and flat-vector editorial illustrations embedded across slides |
 | [build_script_pdf.py](build_script_pdf.py) | Portable Playwright Chromium script to regenerate `Presentation_Script_6_Members.pdf` after Markdown edits |
 | [Chapter09_Analytical_Review_BG_20min.mp4](Chapter09_Analytical_Review_BG_20min.mp4) | Original 20-minute (`1199.1s`) silent Manim background video + [video_src/](video_src/) Manim source scenes |
 
