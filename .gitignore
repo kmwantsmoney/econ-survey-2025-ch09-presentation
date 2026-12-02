@@ -1,0 +1,18 @@
+# Manim build cache and intermediate render artifacts
+video_src/media/
+video_src/preview_frames/
+video_src/concat_list.txt
+
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
