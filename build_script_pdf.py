@@ -134,7 +134,7 @@ html_doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Economic Survey 2025-26 Chapter 09 — 20-Minute Presentation Script</title>
+<title>India's Infrastructure &amp; Investment Strategy — 20-Minute Presentation Script</title>
 <style>
   @page {{
     size: A4;
@@ -311,14 +311,14 @@ html_doc = f"""<!DOCTYPE html>
 
 <section class="cover-page">
   <div class="doc-header">
-    <div class="eyebrow">Economic Survey 2025–26 · Chapter 09 · Analytical Review Presentation Script</div>
+    <div class="eyebrow">20-Minute Analytical Presentation Script · Six-Member Briefing</div>
     <h1>Investment &amp; Infrastructure: Strengthening Connectivity, Capacity &amp; Competitiveness</h1>
-    <div class="meta-line"><strong>Reading Source:</strong> <code>echap09.pdf</code> (pp. 339–376) &nbsp;|&nbsp; <strong>Format:</strong> 6 Team Members · <strong>20:00 Total</strong> (3m 20s / 484–505 spoken words each · 2,949 words total)</div>
-    <div class="meta-line"><strong>Synced Silent Background Video:</strong> <span class="link-ref">Chapter09_Analytical_Review_BG_20min.mp4</span> (1280×720 @ 30fps, 30 visual beats)</div>
+    <div class="meta-line"><strong>Format:</strong> 6 Team Members · <strong>20:00 Total</strong> (3m 20s / 475–504 spoken words each · 2,944 words total)</div>
+    <div class="meta-line"><strong>Synced Animated Slide Deck:</strong> <span class="link-ref">India_Infrastructure_2047_Presentation.pptx</span> (16:9 widescreen, 30 animated slides + Presenter Notes)</div>
   </div>
 
   <div class="tip-box">
-    <strong>Delivery Guide:</strong> Speak at ~145–150 words/minute (484–505 spoken words per member = ~195s active speech + 5s transitions inside each 200s window). Follow the bottom bar on the background video (<code>Beat X.Y · [MM:SS-MM:SS]</code>). Highlighted <span class="analysis-pill">OUR ANALYSIS</span> sections deliver independent economic critique beyond the Survey's own narrative.
+    <strong>Delivery Guide:</strong> Speak at ~145–150 words/minute (475–504 words per speaker = ~195s active speech + 5s handoffs across 5 slides). Animations build automatically on each slide; advance at every <code>[Cue @ MM:SS]</code> marker. Highlighted <span class="analysis-pill">OUR ANALYSIS</span> blocks present critical economic evaluation alongside the evidence.
   </div>
 
   <h3 class="sec-lbl">20-Minute Presentation Timeline Overview</h3>
@@ -352,7 +352,7 @@ try:
             footer_template=(
                 '<div style="font-family:Segoe UI,Arial,sans-serif;font-size:7.5pt;color:#667085;'
                 'width:100%;padding:0 14mm;display:flex;justify-content:space-between;">'
-                '<span>Economic Survey 2025-26 · Chapter 09 Analytical Review (20-Min Script)</span>'
+                '<span>India Infrastructure &amp; Investment Strategy · 20-Min Presentation Script</span>'
                 '<span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span>'
                 '</div>'
             ),
