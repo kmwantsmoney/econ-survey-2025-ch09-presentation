@@ -112,6 +112,7 @@ def parse_script_notes(md_path: pathlib.Path) -> list[dict]:
             m_dur = re.search(r"(\d+)s", dur_raw)
             dur_s = int(m_dur.group(1)) if m_dur else 40
             time_part, title_part = cue_hdr.split("—", 1) if "—" in cue_hdr else (cue_hdr, "")
+            clean_title = re.sub(r"^Slide \d+:\s*", "", title_part).strip()
             slides_meta.append(
                 {
                     "speaker": m_num,
@@ -119,7 +120,7 @@ def parse_script_notes(md_path: pathlib.Path) -> list[dict]:
                     "cue_time": time_part.strip(),
                     "title": title_part.strip(),
                     "dur_s": dur_s,
-                    "notes": f"[{cue_hdr.strip()}] ({dur_s}s)\n\n{spoken_clean}",
+                    "notes": f"{clean_title}\n\n{spoken_clean}" if clean_title else spoken_clean,
                 }
             )
     return slides_meta
@@ -164,14 +165,6 @@ def new_editorial_slide(prs: Presentation, meta: dict, headline: str, tag: str =
     r.font.name = CLEAN_FONT; r.font.size = Pt(9.0); r.font.bold = True
     r.font.color.rgb = hdr_col if is_analysis else INK_MUTED
 
-    # Quiet right-aligned speaker tag (borderless editorial text + thin underline tick)
-    sp_box = slide.shapes.add_textbox(Inches(LM + CW - 2.30), Inches(0.16), Inches(2.30), Inches(0.24))
-    stf = sp_box.text_frame; stf.word_wrap = False
-    stf.margin_left = stf.margin_top = stf.margin_right = stf.margin_bottom = 0
-    sp_p = stf.paragraphs[0]; sp_p.alignment = PP_ALIGN.RIGHT
-    sr = sp_p.add_run(); sr.text = f"SPEAKER {meta['speaker']:02d}  /  06"
-    sr.font.name = CLEAN_FONT; sr.font.size = Pt(9.0); sr.font.bold = True; sr.font.color.rgb = hdr_col
-
     # Punchy Georgia serif Action Headline
     ttl = slide.shapes.add_textbox(Inches(LM), Inches(0.44), Inches(CW), Inches(0.48))
     ttf = ttl.text_frame; ttf.word_wrap = True
@@ -184,7 +177,7 @@ def new_editorial_slide(prs: Presentation, meta: dict, headline: str, tag: str =
     div = flat(slide.shapes.add_connector(1, Inches(LM), Inches(0.98), Inches(LM + CW), Inches(0.98)))
     div.line.color.rgb = RULE_DARK; div.line.width = Pt(0.85)
 
-    # Minimal borderless footer rule + metadata
+    # Minimal borderless footer rule + clean slide metadata
     fdiv = flat(slide.shapes.add_connector(1, Inches(LM), Inches(7.06), Inches(LM + CW), Inches(7.06)))
     fdiv.line.color.rgb = HAIRLINE; fdiv.line.width = Pt(0.75)
 
@@ -192,10 +185,12 @@ def new_editorial_slide(prs: Presentation, meta: dict, headline: str, tag: str =
     ftf = ft.text_frame; ftf.margin_left = ftf.margin_right = ftf.margin_top = ftf.margin_bottom = 0
     fp = ftf.paragraphs[0]
     fr1 = fp.add_run()
-    fr1.text = f"Slide {sl_num:02d} / 30   |   Cue @ {meta['cue_time']} ({meta['dur_s']}s)   |   "
+    fr1.text = f"{sl_num:02d} / 30   |   "
     fr1.font.name = CLEAN_FONT; fr1.font.size = Pt(9.0); fr1.font.bold = True; fr1.font.color.rgb = NAVY
     fr2 = fp.add_run()
-    fr2.text = re.sub(r"^Slide \d+:\s*", "", meta["title"])
+    foot_title = re.sub(r"^Slide \d+:\s*", "", meta["title"])
+    foot_title = re.sub(r"\s*&\s*Handoff\b", "", foot_title, flags=re.I)
+    fr2.text = foot_title
     fr2.font.name = CLEAN_FONT; fr2.font.size = Pt(9.0); fr2.font.color.rgb = INK_MUTED
 
     # Subtle edge progress bar at very bottom
@@ -438,15 +433,15 @@ def build_all_slides(prs: Presentation, metas: list[dict]) -> None:
     s = new_editorial_slide(prs, metas[0], "India's Infrastructure Pivot: From Asset Silos to Systems @2047")
     add_picture_fit(s, "illus_hero_panorama.png", LM, 1.08, CW, 3.38, order=20, effect="fade", duration=0.55)
     pills1 = [
-        ("1. Capex Engine", "0:00 – 3:20", NAVY),
-        ("2. Private Finance", "3:20 – 6:40", SLATE),
-        ("3. Roads & Rail", "6:40 – 10:00", PINE),
-        ("4. Skies & Ports", "10:00 – 13:20", NAVY),
-        ("5. Power & Grid", "13:20 – 16:40", BRASS),
-        ("6. Digital & Audit", "16:40 – 20:00", BRICK),
+        ("1. Capex Engine", "Outlay & Multiplier", NAVY),
+        ("2. Private Finance", "NBFCs, REITs & PPPs", SLATE),
+        ("3. Roads & Rail", "Highways & Freight", PINE),
+        ("4. Skies & Ports", "Aviation & Waterways", NAVY),
+        ("5. Power & Grid", "509 GW, Debt & RE", BRASS),
+        ("6. Digital & Audit", "DPI, Water & 2047", BRICK),
     ]
     for idx, (pt, pw, pc) in enumerate(pills1):
-        add_kpi_hero(s, LM + idx * 2.06, 4.78, 1.93, 1.88, f"MEMBER {idx+1}", pt, pw, accent=pc, fill=CARD_BG, val_size=14.5, order=35 + idx * 4, center=True)
+        add_kpi_hero(s, LM + idx * 2.06, 4.78, 1.93, 1.88, f"PILLAR 0{idx+1}", pt, pw, accent=pc, fill=CARD_BG, val_size=14.5, order=35 + idx * 4, center=True)
 
     # Slide 2: Union Capex Waterfall + Executive KPI Stack
     s = new_editorial_slide(prs, metas[1], "Union Capex Reached ₹11.21L Cr — But FY25 Growth Dipped")
@@ -512,7 +507,7 @@ def build_all_slides(prs: Presentation, metas: list[dict]) -> None:
 
     add_kpi_hero(
         s, LM, 5.58, CW, 1.22,
-        "HANDOFF TEST FOR MEMBER 2", "Does ₹11.21L Cr Crowd In Private Capital?",
+        "CORE FINANCING TEST", "Does ₹11.21L Cr Crowd In Private Capital?",
         "Or simply migrate balance-sheet risk?", accent=NAVY, fill=SURFACE_TINT, val_size=21, order=55,
     )
 
@@ -638,7 +633,7 @@ def build_all_slides(prs: Presentation, metas: list[dict]) -> None:
     )
     add_kpi_hero(
         s, LM, 5.58, CW, 1.22,
-        "HANDOFF TO MEMBER 3", "How Does This Shape Roads vs. Railways?",
+        "MODAL TRANSPORT LENS", "How Does This Shape Roads vs. Railways?",
         "Testing private participation across core surface transport", accent=PINE, fill=SURFACE_TINT, val_size=20, order=55,
     )
 
@@ -744,7 +739,7 @@ def build_all_slides(prs: Presentation, metas: list[dict]) -> None:
     )
     add_kpi_hero(
         s, LM, 5.58, CW, 1.22,
-        "HANDOFF TO MEMBER 4", "Aviation, Landlord Ports & Rivers",
+        "MARITIME & AVIATION LENS", "Aviation, Landlord Ports & Rivers",
         "Why maritime PPPs soared where rail stalled", accent=PINE, fill=SURFACE_TINT, val_size=21, order=55,
     )
 
@@ -843,7 +838,7 @@ def build_all_slides(prs: Presentation, metas: list[dict]) -> None:
         ],
         accent=BRICK, fill=CARD_BG, title_size=16, point_size=13.5, order=45,
     )
-    add_kpi_hero(s, LM, 5.58, CW, 1.22, "HANDOFF TO MEMBER 5", "Power Scale, DISCOM Debt & Clean Grid Bottlenecks", "509 GW capacity vs. legacy debt & grid lags", accent=NAVY, fill=SURFACE_TINT, val_size=20, order=60)
+    add_kpi_hero(s, LM, 5.58, CW, 1.22, "ENERGY & GRID TRANSITION", "Power Scale, DISCOM Debt & Clean Grid Bottlenecks", "509 GW capacity vs. legacy debt & grid lags", accent=NAVY, fill=SURFACE_TINT, val_size=20, order=60)
 
     # =========================================================================
     # MEMBER 5 (Slides 21-25)
@@ -1112,7 +1107,8 @@ def apply_powerpoint_animations_and_transitions(pptx_path: pathlib.Path, metas: 
         print(f"Applied native PowerPoint transitions (30) & animations ({total_effects}) -> {pptx_path}")
     finally:
         pres.Close()
-        ppt.Quit()
+        if ppt.Presentations.Count == 0:
+            ppt.Quit()
 
 
 def main() -> None:
