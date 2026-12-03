@@ -16,3 +16,7 @@ Thumbs.db
 desktop.ini
 *.tmp
 *.log
+
+# Unrelated course directories in shared workspace
+papers/
+quiz4_prep/
